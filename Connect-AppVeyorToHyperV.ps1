@@ -387,6 +387,13 @@ d-i passwd/user-default-groups appveyor sudo
         #Run Packer to create an VHD
         if (-not $VhdPath) {
             $packerPath = if ($imageOs -eq "Windows") {$(GetPackerPath -prerelease)} else {$(GetPackerPath)}
+            if ((cmd /c "`"$packerPath`" plugins installed") -inotlike "*hyperv*") {
+                cmd /c "`"$packerPath`" plugins install github.com/hashicorp/hyperv"
+                if ((cmd /c "`"$packerPath`" plugins installed") -inotlike "*hyperv*") {
+                    Write-Warning "Packer hyperv plugin missing."
+                    ExitScript
+                }
+            }
             $packerManifest = "$(CreateTempFolder)/packer-manifest.json"
             Write-host "`nRunning Packer to create a basic build VM VHD..." -ForegroundColor Cyan
             Write-Warning "Add '-VhdPath' parameter with if you want to to skip Packer build and and reuse existing VHD."

@@ -16,3 +16,9 @@ scripts/Windows/custom-scripts/*.ps1
 scripts/Ubuntu/custom-scripts/*.sh
 minimal-ubuntu-custom.json
 /AppVeyorBYOC
+
+# Common editor swap/backup files.
+*~
+*.bak
+*.swp
+*#*

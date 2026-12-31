@@ -260,7 +260,7 @@ function ValidateDependencies ($cloudType) {
 }
 
 function GetPackerPath ([switch]$prerelease) {
-    $packerVersion = if ($prerelease) {"1.13.2"} else {"1.13.1"}
+    $packerVersion = "1.13.1"
     Write-host "`nChecking if Hashicorp Packer version $packerVersion is installed..."  -ForegroundColor Cyan
     if ((Get-Command packer -ErrorAction Ignore) -and (packer --version) -eq $packerVersion) {
         Write-Host "Packer version $packerVersion found" -ForegroundColor DarkGray
@@ -273,7 +273,7 @@ function GetPackerPath ([switch]$prerelease) {
         $currentSecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol
         $zipFile = if ($isLinux) {"packer_$($packerVersion)_linux_amd64.zip"} elseif ($isMacOS) {"packer_$($packerVersion)_darwin_amd64.zip"} else {"packer_$($packerVersion)_windows_amd64.zip"} 
         [System.Net.ServicePointManager]::SecurityProtocol = "Tls12"
-        $URL = if ($prerelease) {"https://appveyordownloads.blob.core.windows.net/packer/packer-1.4.x-win-nightly.zip"} else {"https://releases.hashicorp.com/packer/$packerVersion/$zipFile"}
+        $URL = "https://releases.hashicorp.com/packer/$packerVersion/$zipFile"
         (New-Object Net.WebClient).DownloadFile($URL, $zipPath)
         [System.Net.ServicePointManager]::SecurityProtocol = $currentSecurityProtocol
         Expand-Archive -LiteralPath $zipPath -DestinationPath $packerFolder
